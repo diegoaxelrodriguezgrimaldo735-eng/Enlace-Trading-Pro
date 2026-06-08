@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Trading Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">📊 Enlace Trading Pro</div>
+        <button id="btn-tema" class="btn-secundario" style="width: auto; padding: 10px 20px;">🌙 Modo Oscuro</button>
+    </header>
+
+    <main class="contenedor-principal">
+        
+        <aside class="panel-lateral">
+            <h3>⚙️ Configuración</h3>
+            
+            <div class="grupo-control" style="margin-bottom: 15px;">
+                <label>Mercado:</label>
+                <select id="selector-mercado">
+                    <option value="EURUSD=X" selected>🇪🇺 EUR/USD (Forex)</option>
+                    <option value="GBPUSD=X">🇬🇧 GBP/USD (Forex)</option>
+                    <option value="USDJPY=X">🇯🇵 USD/JPY (Forex)</option>
+                    <option value="BTC-USD">₿ Bitcoin (Crypto)</option>
+                    <option value="ETH-USD">♦ Ethereum (Crypto)</option>
+                    <option value="GC=F">🥇 Oro (Materias Primas)</option>
+                    <option value="^GSPC">📈 S&P 500 (Índice)</option>
+                    <option value="AAPL">🍎 Apple (Acciones)</option>
+                </select>
+            </div>
+
+            <div class="grupo-control">
+                <label>Temporalidad:</label>
+                <select id="selector-tiempo">
+                    <option value="5m">5 Minutos</option>
+                    <option value="15m" selected>15 Minutos</option>
+                    <option value="1h">1 Hora</option>
+                </select>
+            </div>
+
+            <div class="grupo-control" style="margin-top: 15px;">
+                <label>Indicadores Visibles:</label>
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px; font-size: 0.9rem;">
+                    <label><input type="checkbox" id="chk-ema30" checked> EMA 30 (Azul)</label>
+                    <label><input type="checkbox" id="chk-ema50" checked> EMA 50 (Naranja)</label>
+                    <label><input type="checkbox" id="chk-rsi" checked> RSI 14</label>
+                    <label><input type="checkbox" id="chk-macd" checked> MACD</label>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>💼 Simulador (Paper Trading)</h3>
+            <div class="tarjeta-balance" style="position: relative;">
+                <p>Balance Disponible</p>
+                <h2 id="balance-display">$10,000.00</h2>
+                <button id="btn-opciones-cuenta" style="background: none; border: none; color: var(--texto-secundario); font-size: 0.75rem; text-decoration: underline; padding: 5px 0 0 0; margin-top: 5px; width: auto; cursor: pointer; display: inline-block;">⚙️ Ajustar Capital</button>
+            </div>
+            
+            <div id="panel-reseteo" style="display: none; background-color: var(--fondo-principal); padding: 12px; border-radius: 8px; border: 1px dashed var(--color-vender); margin-bottom: 15px;">
+                <label style="font-size: 0.85rem; font-weight: 600;">Nuevo Capital Inicial:</label>
+                <select id="selector-capital" style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 10px; border-radius: 5px; border: 1px solid var(--borde); outline: none;">
+                    <option value="10000">$10,000</option>
+                    <option value="25000">$25,000</option>
+                    <option value="50000">$50,000</option>
+                    <option value="100000">$100,000</option>
+                    <option value="200000">$200,000</option>
+                </select>
+                <button id="btn-confirmar-reset" class="btn-vender" style="padding: 8px; font-size: 0.85rem;">⚠️ Confirmar Reinicio</button>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <div class="grupo-control" style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: bold;">Riesgo (%):</label>
+                    <input type="number" id="input-riesgo" value="1.0" step="0.1" min="0.1" style="font-size: 0.9rem;">
+                </div>
+                <div class="grupo-control" style="flex: 1;">
+                    <label style="font-size: 0.8rem; font-weight: bold;">Lotes (Vol):</label>
+                    <input type="number" id="input-lotes" value="1.00" step="0.01" min="0.01" style="font-size: 0.9rem;">
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 5px;">
+                <div class="grupo-control" style="flex: 1;">
+                    <label style="font-size: 0.8rem; color: #d63031;">Stop Loss:</label>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="number" id="input-sl" placeholder="Ej: 1.0850" step="0.00001" style="font-size: 0.9rem;">
+                        <button id="btn-set-sl" class="btn-secundario" style="width: 40px; padding: 0;">🎯</button>
+                    </div>
+                </div>
+                <div class="grupo-control" style="flex: 1;">
+                    <label style="font-size: 0.8rem; color: #00b894;">Take Profit:</label>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="number" id="input-tp" placeholder="Ej: 1.0900" step="0.00001" style="font-size: 0.9rem;">
+                        <button id="btn-set-tp" class="btn-secundario" style="width: 40px; padding: 0;">🎯</button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-calcular-riesgo" class="btn-secundario" style="margin-bottom: 15px; font-size: 0.8rem; padding: 8px; border-color: var(--color-primario); color: var(--color-primario);">🧮 Auto-Calcular Lotes por SL</button>
+            
+            <div class="botones-trading">
+                <button id="btn-trading-comprar" class="btn-comprar" style="flex: 1;">🟢 COMPRAR</button>
+                <button id="btn-trading-vender" class="btn-vender" style="flex: 1;">🔴 VENDER</button>
+                <button id="btn-abrir-historial" class="btn-secundario" style="margin-top: 5px;">📋 Ver Historial</button>
+            </div>
+
+            <hr>
+
+            <h3>⏪ Máquina del Tiempo y Herramientas</h3>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-secundario" id="btn-replay" style="flex: 1;">⏪ Replay</button>
+                <button class="btn-secundario" id="btn-regla" style="flex: 1;">📏 Medir</button>
+            </div>
+            
+            <div id="controles-replay" style="display: none; flex-direction: column; gap: 10px; margin-top: 15px;">
+                <button id="btn-play-pausa" class="btn-secundario" style="background-color: var(--color-primario); color: white;">⏸️ Pausar</button>
+                <div style="display: flex; gap: 10px;">
+                    <button id="btn-retroceder" class="btn-secundario">⏪ Atrás</button>
+                    <button id="btn-avanzar" class="btn-secundario">Adelante ⏩</button>
+                </div>
+            </div>
+        </aside>
+
+       <section class="zona-graficos">
+            <div class="tarjeta-grafico">
+                <div class="cabecera-grafico">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <h2 id="titulo-mercado" style="margin: 0;">EUR/USD (Forex)</h2>
+                        <span id="badge-estado-mercado" style="padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; background-color: #00b89420; color: #00b894;">🟢 Calculando...</span>
+                    </div>
+                    <div class="etiquetas-indicadores">
+                        <span class="etiqueta">EMA 30/50</span>
+                        <span class="etiqueta">RSI</span>
+                        <span class="etiqueta">MACD</span>
+                    </div>
+                </div>
+                
+                <div id="contenedor-grafico-principal" class="espacio-grafico" style="position: relative;">
+                    <p class="texto-cargando">El gráfico interactivo se cargará aquí...</p>
+                    
+                    <div id="tooltip-regla" style="display: none; position: absolute; z-index: 1000; background-color: var(--fondo-principal); border: 1px solid var(--color-primario); padding: 10px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); font-size: 0.85rem; pointer-events: none;">
+                        <div style="font-weight: bold; color: var(--color-primario); margin-bottom: 5px; border-bottom: 1px solid var(--borde); padding-bottom: 3px;">📏 Regla Activa</div>
+                        <div style="color: var(--texto-secundario);">Pips: <span id="regla-pips" style="font-weight: bold; color: var(--texto-principal);">0.0</span></div>
+                        <div style="color: var(--texto-secundario);">Velas: <span id="regla-velas" style="font-weight: bold; color: var(--texto-principal);">0</span></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="modal-historial" class="modal-fondo">
+        <div class="modal-contenido">
+            <div class="modal-cabecera">
+                <h2>Historial de Operaciones</h2>
+                <button id="btn-cerrar-historial" class="btn-cerrar">&times;</button>
+            </div>
+            <div class="modal-cuerpo">
+                <table class="tabla-historial">
+                    <thead>
+                        <tr>
+                            <th>Cierre</th>
+                            <th>Modo</th>
+                            <th>Tipo</th>
+                            <th>Vol</th>
+                            <th>Entrada</th>
+                            <th>Salida</th>
+                            <th>Pips</th>
+                            <th>P/L</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla-historial"></tbody>
+                </table>
+            </div>
+            <div style="padding: 15px; border-top: 1px solid var(--borde); text-align: right;">
+                <button id="btn-borrar-historial" class="btn-vender" style="width: auto; padding: 8px 15px; font-size: 0.85rem;">🗑️ Borrar Historial</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lightweight-charts@4.1.1/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        const btnTema = document.getElementById('btn-tema');
+        if (localStorage.getItem('enlace_tema_oscuro') === 'true') {
+            document.body.classList.add('modo-oscuro');
+            btnTema.innerText = '☀️ Modo Claro';
+        }
+        btnTema.addEventListener('click', () => {
+            document.body.classList.toggle('modo-oscuro');
+            const esOscuro = document.body.classList.contains('modo-oscuro');
+            localStorage.setItem('enlace_tema_oscuro', esOscuro);
+            btnTema.innerText = esOscuro ? '☀️ Modo Claro' : '🌙 Modo Oscuro';
+        });
+    </script>
+</body>
+</html>

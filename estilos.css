@@ -1,0 +1,78 @@
+:root {
+    --fondo-principal: #f4f6f8;
+    --fondo-tarjetas: #ffffff;
+    --texto-principal: #1a1a1a;
+    --texto-secundario: #666666;
+    --borde: #e0e0e0;
+    --color-comprar: #00b894;
+    --color-vender: #d63031;
+    --color-primario: #0984e3;
+}
+
+body.modo-oscuro {
+    --fondo-principal: #121212;
+    --fondo-tarjetas: #1e1e1e;
+    --texto-principal: #f5f6fa;
+    --texto-secundario: #a4b0be;
+    --borde: #2f3640;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+
+body { background-color: var(--fondo-principal); color: var(--texto-principal); min-height: 100vh; display: flex; flex-direction: column; overflow-y: auto; }
+
+.navbar { background-color: var(--fondo-tarjetas); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--borde); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+.logo { font-weight: 800; font-size: 1.2rem; color: var(--color-primario); }
+
+.contenedor-principal { display: grid; grid-template-columns: 300px 1fr; flex-grow: 1; }
+
+.panel-lateral { background-color: var(--fondo-tarjetas); padding: 20px; border-right: 1px solid var(--borde); overflow-y: auto; max-height: calc(100vh - 60px); }
+
+.panel-lateral h3 { font-size: 0.9rem; text-transform: uppercase; color: var(--texto-secundario); letter-spacing: 1px; margin-bottom: 15px; }
+
+hr { border: none; border-top: 1px solid var(--borde); margin: 20px 0; }
+
+.grupo-control select, .grupo-control input[type="number"] { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--borde); background-color: var(--fondo-principal); color: var(--texto-principal); font-size: 1rem; cursor: pointer; outline: none; }
+
+.grupo-control input[type="number"]:focus { border-color: var(--color-primario); }
+
+.grupo-control label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+.grupo-control input[type="checkbox"] { cursor: pointer; width: 16px; height: 16px; accent-color: var(--color-primario); }
+
+.tarjeta-balance { background-color: var(--fondo-principal); padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 15px; border: 1px solid var(--borde); }
+
+.tarjeta-balance h2 { color: var(--color-primario); margin-top: 5px; }
+
+.botones-trading { display: flex; gap: 10px; flex-wrap: wrap; }
+
+button { cursor: pointer; border: none; padding: 12px; border-radius: 8px; font-weight: 600; width: 100%; transition: transform 0.1s, opacity 0.2s; }
+button:active { transform: scale(0.97); }
+
+.btn-comprar { background-color: var(--color-comprar); color: white; }
+.btn-vender { background-color: var(--color-vender); color: white; }
+.btn-secundario { background-color: var(--fondo-principal); color: var(--texto-principal); border: 1px solid var(--borde); }
+
+.zona-graficos { padding: 20px; background-color: var(--fondo-principal); }
+
+.tarjeta-grafico { background-color: var(--fondo-tarjetas); border-radius: 12px; height: 100%; display: flex; flex-direction: column; border: 1px solid var(--borde); box-shadow: 0 4px 15px rgba(0,0,0,0.03); }
+
+.cabecera-grafico { padding: 15px 20px; border-bottom: 1px solid var(--borde); display: flex; justify-content: space-between; align-items: center; }
+
+.etiqueta { background-color: var(--fondo-principal); padding: 5px 10px; border-radius: 5px; font-size: 0.8rem; font-weight: 600; color: var(--texto-secundario); border: 1px solid var(--borde); }
+
+.espacio-grafico { flex-grow: 1; display: flex; justify-content: center; align-items: center; color: var(--texto-secundario); }
+
+#contenedor-grafico-principal { position: relative; width: 100%; height: 80vh; min-height: 600px; }
+
+/* --- V1.3: ESTILOS DE LA VENTANA DEL HISTORIAL --- */
+.modal-fondo { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); backdrop-filter: blur(4px); justify-content: center; align-items: center; }
+.modal-contenido { background-color: var(--fondo-tarjetas); border-radius: 12px; width: 90%; max-width: 800px; max-height: 80vh; display: flex; flex-direction: column; border: 1px solid var(--borde); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.modal-cabecera { padding: 15px 20px; border-bottom: 1px solid var(--borde); display: flex; justify-content: space-between; align-items: center; }
+.btn-cerrar { background: none; border: none; font-size: 1.5rem; color: var(--texto-secundario); cursor: pointer; width: auto; padding: 0 10px; margin: 0; }
+.modal-cuerpo { padding: 20px; overflow-y: auto; flex-grow: 1; }
+.tabla-historial { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.tabla-historial th, .tabla-historial td { padding: 12px; border-bottom: 1px solid var(--borde); }
+.tabla-historial th { background-color: var(--fondo-principal); color: var(--texto-secundario); position: sticky; top: 0; }
+.etiqueta-modo { padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
