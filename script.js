@@ -118,7 +118,7 @@ const btnAvanzar = document.getElementById('btn-avanzar');
 async function cargarDatos(mercado, temporalidad, centrarCamara = false) {
     if (modoReplay || seleccionandoPunto) return; 
     try {
-        const respuesta = await fetch(`http://localhost:8000/api/velas/${mercado}/${temporalidad}`);
+        const respuesta = await fetch(`https://enlace-backend-8pmx.onrender.com/api/velas/${mercado}/${temporalidad}`);
         if (!respuesta.ok) throw new Error(`Error ${respuesta.status}`);
         datosCompletosCrudos = await respuesta.json();
         
